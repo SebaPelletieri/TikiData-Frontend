@@ -163,8 +163,14 @@
         />
         <span class="toggle-switch__slider">
           <span class="toggle-switch__circle">
-            <i class="fas fa-moon toggle-switch__icon-moon"></i>
-            <i class="fas fa-sun toggle-switch__icon-sun"></i>
+            <!-- SVG propios: los íconos de fuente quedaban corridos dentro del círculo -->
+            <svg class="toggle-switch__icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 14.5A9.5 9.5 0 0 1 9.5 3a9.5 9.5 0 1 0 11.500 11.5z" />
+            </svg>
+            <svg class="toggle-switch__icon-sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2v1.5M12 20.500V22M2 12h1.5M20.500 12H22M4.900 4.900l1.100 1.100M18 18l1.100 1.100M19.100 4.900 18 6M6 18l-1.100 1.100" />
+            </svg>
           </span>
         </span>
       </label>

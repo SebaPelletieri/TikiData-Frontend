@@ -395,10 +395,10 @@
 .toggle-switch__icon-moon,
 .toggle-switch__icon-sun {
   position: absolute;
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
   transition: opacity 0.2s ease;
 }
 
@@ -421,7 +421,8 @@
 }
 
 .toggle-switch__input:checked + .toggle-switch__slider .toggle-switch__circle {
-  transform: translateY(-50%) translateX(26px);
+  /* 52px de recorrido interno - 22px del círculo - 3px de cada lado */
+  transform: translateY(-50%) translateX(24px);
 }
 
 .toggle-switch__input:checked + .toggle-switch__slider .toggle-switch__icon-moon {
@@ -682,12 +683,12 @@
 
 
 /* =====================================================================
-   ISLA FLOTANTE LIGADA AL SCROLL
+   ISLA FLOTANTE
    El navbar (navbar.ts) actualiza la variable --p en cada cuadro:
      --p = 0  → barra completa (arriba de todo)
-     --p = 1  → isla flotante (después de scrollear 260px)
+     --p = 1  → isla flotante
    Todos los tamaños, radios, colores y sombras se interpolan con calc()
-   a partir de --p, así la transformación sigue el scroll de forma continua.
+   a partir de --p, así todas las piezas se mueven a la vez.
    No se usan transiciones CSS para estas propiedades: el suavizado lo hace
    el propio cálculo cuadro a cuadro.
    ===================================================================== */
@@ -861,7 +862,8 @@
 
 /* El texto se desvanece (sin cambiar de tamaño) */
 .navbar__label {
-  opacity: max(0, 1 - var(--p) * 2.5);
+  /* Se va antes de que los íconos se junten, para que los textos no se pisen */
+  opacity: max(0, 1 - var(--p) * 4);
 }
 
 /* ---------- Clics ---------- */

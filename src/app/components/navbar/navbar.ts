@@ -58,12 +58,12 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
   isLangMenuOpen = signal(false);
 
   // =====================================================================
-  // Isla flotante ligada al scroll
+  // Isla flotante
   // ---------------------------------------------------------------------
-  // En lugar de prender/apagar una clase, se calcula un progreso de 0 a 1
-  // según cuánto se scrolleó (0 = barra completa, 1 = isla). Ese valor se
-  // suaviza cuadro a cuadro y se pasa al CSS como la variable --p, así el
-  // navbar se transforma siguiendo el movimiento del scroll.
+  // Al pasar cierto punto del scroll el navbar se transforma en isla (y al
+  // volver arriba, en barra). La animación siempre se completa sola: no queda
+  // nunca a medio camino según dónde se haya frenado el scroll. El progreso
+  // (0 = barra, 1 = isla) se anima cuadro a cuadro y se pasa al CSS como --p.
   // Todo corre fuera de Angular para no disparar detección de cambios en cada cuadro.
   // =====================================================================
   private host = inject(ElementRef<HTMLElement>);
@@ -133,14 +133,14 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  /** Scroll (en px) en el que la transformación queda completa. Más alto = más gradual. */
-  private readonly ISLAND_RANGE = 260;
+  /** Scroll (en px) a partir del cual se forma la isla y por debajo del cual vuelve la barra. */
+  private readonly ISLAND_ENTER = 60;
+  private readonly ISLAND_EXIT = 20; // distinto del de entrada para que no parpadee
   /**
-   * Tiempo aproximado (en segundos) que tarda el navbar en alcanzar al scroll.
-   * Más alto = más suave y "flotante"; más bajo = más pegado al scroll.
+   * Tiempo aproximado (en segundos) de la transformación. Más alto = más lenta.
    * Al estar basado en tiempo, se ve igual de fluido a 60Hz que a 144Hz.
    */
-  private readonly SMOOTH_TIME = 0.45;
+  private readonly SMOOTH_TIME = 0.28;
 
   isIsland = signal(false);
   private progress = 0;
@@ -148,12 +148,11 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
   private target = 0;
   private frameId: number | null = null;
   private lastFrame = 0;
-  private reduceMotion = false;
   private readonly onScroll = () => {
     // En celular y tablet no hay isla: la barra queda fija arriba (los links van abajo)
-    this.target = this.isCompact()
-      ? 0
-      : Math.min(1, Math.max(0, window.scrollY / this.ISLAND_RANGE));
+    const y = window.scrollY;
+    if (this.isCompact() || y < this.ISLAND_EXIT) this.target = 0;
+    else if (y > this.ISLAND_ENTER) this.target = 1;
     this.startLoop();
   };
 
@@ -215,28 +214,18 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
     this.progress = next;
   }
 
-  /** Curva muy suave en los extremos: arranca y termina despacio (smootherstep). */
-  private ease(t: number): number {
-    return t * t * t * (t * (t * 6 - 15) + 10);
-  }
-
   private readonly tick = (now: number) => {
     // dt acotado para que una pestaña en segundo plano no provoque un salto al volver
     const dt = Math.min(0.05, Math.max(0, (now - this.lastFrame) / 1000));
     this.lastFrame = now;
 
-    if (this.reduceMotion) {
+    this.springStep(dt);
+    if (Math.abs(this.target - this.progress) < 0.0005 && Math.abs(this.velocity) < 0.002) {
       this.progress = this.target;
       this.velocity = 0;
-    } else {
-      this.springStep(dt);
-      if (Math.abs(this.target - this.progress) < 0.0005 && Math.abs(this.velocity) < 0.002) {
-        this.progress = this.target;
-        this.velocity = 0;
-      }
     }
 
-    this.host.nativeElement.style.setProperty('--p', this.ease(this.progress).toFixed(4));
+    this.host.nativeElement.style.setProperty('--p', this.progress.toFixed(4));
     // Directo sobre el DOM (sin pasar por Angular): activa el desenfoque solo fuera del tope
     this.host.nativeElement.classList.toggle('is-scrolled', this.progress > 0.01);
 
@@ -357,7 +346,6 @@ export class Navbar implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() {
     this.loadSavedTheme();
-    this.reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     this.zone.runOutsideAngular(() => {
       window.addEventListener('scroll', this.onScroll, { passive: true });
       this.compactQuery.addEventListener('change', this.onCompactChange);

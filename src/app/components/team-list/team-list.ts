@@ -137,14 +137,29 @@ export class TeamList implements OnInit {
     return this.countries().find((c) => c.value === current)?.label || 'Todos los países';
   }
 
+  /** Con 2 letras o más se abren solos los bloques con resultados (con una sola se abriría casi todo). */
+  private isSearching(): boolean {
+    return this.searchText().trim().length >= 2;
+  }
+
+  // Bloques que la persona cerró a mano durante la búsqueda actual
+  private closedInSearch = signal<Record<string, boolean>>({});
+
+  onSearchChange(value: string): void {
+    this.searchText.set(value);
+    this.closedInSearch.set({});
+  }
+
   toggleCountrySection(countryName: string): void {
-    this.openCountries.update((state) => ({
+    const target = this.isSearching() ? this.closedInSearch : this.openCountries;
+    target.update((state) => ({
       ...state,
       [countryName]: !state[countryName],
     }));
   }
 
   isCountryOpen(countryName: string): boolean {
+    if (this.isSearching()) return !this.closedInSearch()[countryName];
     return !!this.openCountries()[countryName];
   }
 

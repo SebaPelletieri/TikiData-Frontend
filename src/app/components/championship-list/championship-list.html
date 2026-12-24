@@ -19,7 +19,7 @@
       <input
         type="text"
         [ngModel]="searchText()"
-        (ngModelChange)="searchText.set($event)"
+        (ngModelChange)="onSearchChange($event)"
         [placeholder]="'champList.searchPlaceholder' | transloco"
       />
     </div>

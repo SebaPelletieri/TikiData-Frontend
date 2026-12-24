@@ -192,6 +192,12 @@ textarea {
    Personalización Global de la Barra de Scroll
    ========================================================================== */
 
+/* Se reserva siempre el lugar de la barra de scroll: así el navbar y el
+   contenido no se corren al pasar de una página corta a una larga */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Firefox */
 html {
   scrollbar-width: thin;

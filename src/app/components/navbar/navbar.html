@@ -133,7 +133,7 @@
       </button>
 
       @if (isLangMenuOpen()) {
-        <ul class="navbar__lang-menu" role="listbox">
+        <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="navbar__lang-menu" role="listbox">
           @for (lang of languageService.languages; track lang.code) {
             <li
               class="navbar__lang-item"
@@ -193,7 +193,7 @@
         </button>
 
         @if (isProfileMenuOpen()) {
-          <div class="navbar__dropdown-menu">
+          <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="navbar__dropdown-menu">
             <div class="navbar__dropdown-user">
               <div class="navbar__dropdown-avatar">
                 @if (authService.currentUser()?.avatar) {

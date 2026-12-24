@@ -1169,14 +1169,6 @@
   border-radius: 12px;
   box-shadow: 0 14px 32px rgba(var(--shadow-rgb), calc(0.7 * var(--shadow-k)));
   z-index: 10001;
-  animation: langMenuIn 0.16s ease-out both;
-}
-
-@keyframes langMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 }
 
 .navbar__lang-item {

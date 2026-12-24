@@ -293,3 +293,79 @@ app-footer {
     min-height: calc(100dvh - 92px - env(safe-area-inset-bottom));
   }
 }
+
+/* ==========================================================================
+   DESPLEGABLES: se cierran con el mismo efecto con el que se abren
+   Las plantillas usan animate.enter / animate.leave con estas clases, así
+   Angular espera a que termine la animación antes de quitar el elemento.
+   El !important pisa las animaciones propias de cada componente.
+   ========================================================================== */
+
+/* Menús flotantes, sugerencias y calendarios */
+.tk-pop-in {
+  animation: tk-pop-in 0.22s ease both !important;
+}
+
+.tk-pop-out {
+  animation: tk-pop-out 0.22s ease both !important;
+  pointer-events: none !important;
+}
+
+@keyframes tk-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.97;
+  }
+}
+
+@keyframes tk-pop-out {
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.97;
+  }
+}
+
+/* Acordeones (países, grupos, fechas): además animan el alto, así lo que está
+   debajo se desliza en lugar de saltar */
+.tk-acc-in,
+.tk-acc-out {
+  interpolate-size: allow-keywords;
+  overflow: hidden !important;
+}
+
+.tk-acc-in {
+  animation: tk-acc-in 0.3s ease both !important;
+}
+
+.tk-acc-out {
+  animation: tk-acc-out 0.3s ease both !important;
+  pointer-events: none !important;
+}
+
+@keyframes tk-acc-in {
+  from {
+    height: 0;
+    padding-block: 0;
+    margin-block: 0;
+    border-block-width: 0;
+    opacity: 0;
+  }
+  to {
+    height: auto;
+  }
+}
+
+@keyframes tk-acc-out {
+  from {
+    height: auto;
+  }
+  to {
+    height: 0;
+    padding-block: 0;
+    margin-block: 0;
+    border-block-width: 0;
+    opacity: 0;
+  }
+}

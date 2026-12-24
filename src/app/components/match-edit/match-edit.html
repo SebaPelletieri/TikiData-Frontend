@@ -47,7 +47,7 @@
           (focus)="isChampDropdownOpen = filteredChampionships.length > 0"
         />
         @if (isChampDropdownOpen && filteredChampionships.length > 0) {
-          <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
             @for (c of filteredChampionships; track c.id) {
               <li class="suggestion-item" (click)="selectChampionship(c)">
                 <span>{{ c.name }}</span
@@ -86,7 +86,7 @@
       </button>
 
       @if (isCalendarOpen) {
-        <div class="calendar-popover" (click)="$event.stopPropagation()">
+        <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="calendar-popover" (click)="$event.stopPropagation()">
           <div class="calendar-header">
             <button type="button" class="calendar-nav-btn" (click)="prevMonth()">&#8249;</button>
             <div class="calendar-selects">
@@ -103,7 +103,7 @@
                   ><span class="triangle-icon"></span>
                 </button>
                 @if (isMonthOpen) {
-                  <ul class="dropdown-menu">
+                  <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
                     @for (m of months; track $index) {
                       <li class="dropdown-item" (click)="selectMonth($index)">{{ m }}</li>
                     }
@@ -123,7 +123,7 @@
                   ><span class="triangle-icon"></span>
                 </button>
                 @if (isYearOpen) {
-                  <ul class="dropdown-menu">
+                  <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
                     @for (y of yearsList; track y) {
                       <li class="dropdown-item" (click)="selectYear(y)">{{ y }}</li>
                     }
@@ -165,7 +165,7 @@
                 ><span class="triangle-icon"></span>
               </button>
               @if (isTimeOpen) {
-                <div class="time-popover-menu">
+                <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="time-popover-menu">
                   <div class="time-column">
                     <div class="time-col-title">{{ 'ui.hora' | transloco }}</div>
                     <div class="time-options-list">
@@ -211,7 +211,7 @@
           ><span class="triangle-icon"></span>
         </button>
         @if (isStatusOpen) {
-          <ul class="dropdown-menu">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
             @for (st of statuses; track st) {
               <li class="dropdown-item" (click)="selectStatus(st)">{{ 'status.' + st | transloco }}</li>
             }
@@ -244,7 +244,7 @@
           (focus)="isLocalDropdownOpen = filteredLocalTeams.length > 0"
         />
         @if (isLocalDropdownOpen && filteredLocalTeams.length > 0) {
-          <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
             @for (t of filteredLocalTeams; track t.id) {
               <li class="suggestion-item" (click)="selectLocalTeam(t)">
                 <span>{{ t.name }}</span
@@ -280,7 +280,7 @@
           (focus)="isVisitorDropdownOpen = filteredVisitorTeams.length > 0"
         />
         @if (isVisitorDropdownOpen && filteredVisitorTeams.length > 0) {
-          <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
             @for (t of filteredVisitorTeams; track t.id) {
               <li class="suggestion-item" (click)="selectVisitorTeam(t)">
                 <span>{{ t.name }}</span
@@ -328,7 +328,7 @@
           (focus)="isStadiumDropdownOpen = filteredStadiums.length > 0"
         />
         @if (isStadiumDropdownOpen && filteredStadiums.length > 0) {
-          <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
             @for (stad of filteredStadiums; track stad) {
               <li class="suggestion-item" (click)="selectStadium(stad)">
                 <span>{{ stad }}</span
@@ -358,7 +358,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (openMenu === 'subTeam') {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (s of sides; track s) {
                 <li
                   class="dropdown-item"
@@ -412,7 +412,7 @@
               (focus)="isSubOutOpen = true; isSubInOpen = false"
             />
             @if (isSubOutOpen) {
-              <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+              <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
                 @for (c of subOutCandidates; track c.name) {
                   <li class="suggestion-item" (click)="selectSubOut(c)">
                     <span>{{ c.label }}</span>
@@ -449,7 +449,7 @@
               (focus)="isSubInOpen = true; isSubOutOpen = false"
             />
             @if (isSubInOpen) {
-              <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+              <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
                 @for (c of subInCandidates; track c.name) {
                   <li class="suggestion-item" (click)="selectSubIn(c)">
                     <span>{{ c.label }}</span>
@@ -552,7 +552,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (openMenu === 'incType') {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               <li class="dropdown-item" (click)="selectIncidenceType('YELLOW_CARD')">
                 {{ 'ui.tarjetaAmarilla' | transloco }}
               </li>
@@ -576,7 +576,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (openMenu === 'incTeam') {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (s of sides; track s) {
                 <li
                   class="dropdown-item"
@@ -630,7 +630,7 @@
               (focus)="isIncPlayerOpen = true"
             />
             @if (isIncPlayerOpen) {
-              <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+              <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
                 @for (c of incPlayerCandidates; track c.name) {
                   <li class="suggestion-item" (click)="selectIncPlayer(c)">
                     <span>{{ c.label }}</span>
@@ -768,7 +768,7 @@
                     <span class="triangle-icon"></span>
                   </button>
                   @if (openRosterMenu === side) {
-                    <ul class="dropdown-menu roster-menu">
+                    <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu roster-menu">
                       @for (p of availableRoster(side); track p.name) {
                         <li
                           class="dropdown-item roster-item"

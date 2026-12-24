@@ -136,7 +136,7 @@
 
         <!-- Contenido del Bloque -->
         @if (isGroupOpen(group.groupName)) {
-          <div class="country-content">
+          <div animate.enter="tk-acc-in" animate.leave="tk-acc-out" class="country-content">
             <div class="championship-grid">
               @for (champ of group.championships; track champ.id) {
                 <div

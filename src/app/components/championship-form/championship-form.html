@@ -134,7 +134,7 @@
         </button>
 
         @if (isCountryOpen) {
-          <ul class="dropdown-menu">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
             @for (c of countryOptions; track c.value) {
               <li
                 class="dropdown-item"
@@ -210,7 +210,7 @@
         </button>
 
         @if (isTypeOpen) {
-          <ul class="dropdown-menu">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
             <li
               class="dropdown-item"
               [class.active]="formulario.controls.type.value === 'LIGA'"
@@ -329,7 +329,7 @@
       }
 
       @if (isTeamSearchOpen() && teamSearchQuery().trim().length > 0) {
-        <div class="search-results-list" (mousedown)="$event.preventDefault()">
+        <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="search-results-list" (mousedown)="$event.preventDefault()">
           @for (team of filteredAvailableTeams(); track team.id) {
             @let otherLeague = blockingLeague(team);
             <div

@@ -150,7 +150,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isCountryDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of adminCountryOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"
@@ -191,7 +191,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isChampionshipDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of adminChampionshipOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"
@@ -407,7 +407,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isChampCountryDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of champCountryOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"
@@ -448,7 +448,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isChampTypeDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of champTypeOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"
@@ -671,7 +671,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isMatchStatusDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of matchStatusOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"
@@ -896,7 +896,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isPlayerPositionDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of playerPositionOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"
@@ -937,7 +937,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isPlayerNationalityDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of playerNationalityOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"
@@ -1155,7 +1155,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isUserRoleDropdownOpen) {
-            <ul class="admin-dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="admin-dropdown-menu">
               @for (opt of userRoleOptions(); track opt.value) {
                 <li
                   class="admin-dropdown-item"

@@ -142,7 +142,7 @@
       </button>
 
       @if (isCalendarOpen) {
-        <div class="calendar-popover" (click)="$event.stopPropagation()">
+        <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="calendar-popover" (click)="$event.stopPropagation()">
           <div class="calendar-header">
             <button
               type="button"
@@ -167,7 +167,7 @@
                   <span class="triangle-icon"></span>
                 </button>
                 @if (isMonthOpen) {
-                  <ul class="dropdown-menu">
+                  <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
                     @for (m of months; track $index) {
                       <li
                         class="dropdown-item"
@@ -195,7 +195,7 @@
                   <span class="triangle-icon"></span>
                 </button>
                 @if (isYearOpen) {
-                  <ul class="dropdown-menu">
+                  <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
                     @for (y of yearsList; track y) {
                       <li
                         class="dropdown-item"
@@ -255,7 +255,7 @@
               </button>
 
               @if (isTimeOpen) {
-                <div class="time-popover-menu">
+                <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="time-popover-menu">
                   <!-- Horas -->
                   <div class="time-column">
                     <div class="time-col-title">{{ 'ui.hora' | transloco }}</div>

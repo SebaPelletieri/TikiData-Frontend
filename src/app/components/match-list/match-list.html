@@ -67,7 +67,7 @@
           </div>
 
           @if (isCountryOpen(group.country)) {
-            <div class="country-content">
+            <div animate.enter="tk-acc-in" animate.leave="tk-acc-out" class="country-content">
               @for (champ of group.championships; track champ.key) {
                 <div class="league-subblock">
                   <div class="league-header">

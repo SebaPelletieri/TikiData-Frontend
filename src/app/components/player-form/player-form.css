@@ -211,18 +211,6 @@
     0 12px 30px rgba(var(--shadow-rgb), calc(0.65 * var(--shadow-k))),
     0 0 1px rgba(255, 107, 0, 0.15);
   /* Sin backdrop-filter: el fondo es opaco, el desenfoque no se veía y costaba al abrir */
-  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes dropdownFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .dropdown-menu::-webkit-scrollbar {
@@ -495,7 +483,6 @@
     0 0 1px rgba(255, 107, 0, 0.15);
   padding: 1rem;
   z-index: 1000;
-  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .calendar-header {

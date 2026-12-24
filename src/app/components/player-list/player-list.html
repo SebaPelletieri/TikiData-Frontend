@@ -49,7 +49,7 @@
             </button>
 
             @if (isPositionDropdownOpen) {
-              <ul class="sub-dropdown-menu">
+              <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="sub-dropdown-menu">
                 <div class="sub-dropdown-menu-inner">
                   @for (pos of positions; track pos.value) {
                     <li
@@ -83,7 +83,7 @@
             </button>
 
             @if (isNationalityDropdownOpen) {
-              <ul class="sub-dropdown-menu">
+              <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="sub-dropdown-menu">
                 <div class="sub-dropdown-menu-inner">
                   @for (nat of nationalityOptions(); track nat.value) {
                     <li

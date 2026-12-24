@@ -1,17 +1,12 @@
 import { ApplicationConfig } from '@angular/core';
-import { Routes, provideRouter, withInMemoryScrolling } from '@angular/router';
-import { Home } from './components/home/home';
-import { Login } from './pages/login/login';
-import { Profile } from './pages/profile/profile';
-import { Register } from './pages/register/register';
-import { PlayerDetailPage } from './pages/player-detail/player-detail';
-import { Players } from './pages/players/players';
-import { ChampionshipDetailPage } from './pages/championship-detail/championship-detail';
-import { Championships } from './pages/championships/championships';
-import { ProfileEdit } from './components/profile-edit/profile-edit';
+import {
+  Routes,
+  provideRouter,
+  withInMemoryScrolling,
+  withPreloading,
+  PreloadAllModules,
+} from '@angular/router';
 
-import { TeamDetailPage } from './pages/team-detail/team-detail';
-import { Teams } from './pages/teams/teams';
 import { authGuard } from './guards/auth-guard';
 import { adminGuard } from './guards/admin-guard';
 import {
@@ -20,32 +15,33 @@ import {
   playerEditIdResolver,
   teamEditIdResolver,
 } from './resolvers/edit-id.resolver';
-import { AdminDashboard } from './components/admin-dashboard/admin-dashboard';
-import { MatchList } from './components/match-list/match-list';
-import { MatchDetailPage } from './pages/match-detail/match-detail';
 import { HomePage } from './pages/home-page/home-page';
 
 export const routes: Routes = [
   { path: '', component: HomePage },
   { path: 'home', redirectTo: '', pathMatch: 'full' },
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
+  { path: 'login', loadComponent: () => import('./pages/login/login').then((m) => m.Login) },
+  {
+    path: 'register',
+    loadComponent: () => import('./pages/register/register').then((m) => m.Register),
+  },
   {
     path: 'profile',
-    component: Profile,
+    loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
     canActivate: [authGuard],
   },
   {
     path: 'profile/edit',
-    component: ProfileEdit,
+    loadComponent: () =>
+      import('./components/profile-edit/profile-edit').then((m) => m.ProfileEdit),
     canActivate: [authGuard],
   },
   {
     path: 'profile/:id',
-    component: Profile,
+    loadComponent: () => import('./pages/profile/profile').then((m) => m.Profile),
     canActivate: [adminGuard],
   },
-  { path: 'teams', component: Teams },
+  { path: 'teams', loadComponent: () => import('./pages/teams/teams').then((m) => m.Teams) },
 
   /* Rutas de equipos */
   {
@@ -56,8 +52,14 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     resolve: { id: teamEditIdResolver },
   },
-  { path: 'team/:id', component: TeamDetailPage },
-  { path: 'team/name/:name', component: TeamDetailPage },
+  {
+    path: 'team/:id',
+    loadComponent: () => import('./pages/team-detail/team-detail').then((m) => m.TeamDetailPage),
+  },
+  {
+    path: 'team/name/:name',
+    loadComponent: () => import('./pages/team-detail/team-detail').then((m) => m.TeamDetailPage),
+  },
   { path: 'teams/:id', redirectTo: 'team/:id', pathMatch: 'full' },
 
   /* Rutas de jugadores */
@@ -68,8 +70,15 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     resolve: { id: playerEditIdResolver },
   },
-  { path: 'players', component: Players },
-  { path: 'player/:name', component: PlayerDetailPage },
+  {
+    path: 'players',
+    loadComponent: () => import('./pages/players/players').then((m) => m.Players),
+  },
+  {
+    path: 'player/:name',
+    loadComponent: () =>
+      import('./pages/player-detail/player-detail').then((m) => m.PlayerDetailPage),
+  },
   { path: 'player/id/:id', redirectTo: 'player/:id', pathMatch: 'full' },
   { path: 'players/:name', redirectTo: 'player/:name', pathMatch: 'full' },
 
@@ -83,8 +92,17 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     resolve: { id: championshipEditIdResolver },
   },
-  { path: 'championships', component: Championships },
-  { path: 'championship/:name', component: ChampionshipDetailPage },
+  {
+    path: 'championships',
+    loadComponent: () => import('./pages/championships/championships').then((m) => m.Championships),
+  },
+  {
+    path: 'championship/:name',
+    loadComponent: () =>
+      import('./pages/championship-detail/championship-detail').then(
+        (m) => m.ChampionshipDetailPage,
+      ),
+  },
   { path: 'championships/:name', redirectTo: 'championship/:name', pathMatch: 'full' },
 
   /* Rutas de partidos */
@@ -95,13 +113,20 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     resolve: { id: matchEditIdResolver },
   },
-  { path: 'match/:id', component: MatchDetailPage },
-  { path: 'matches', component: MatchList },
+  {
+    path: 'match/:id',
+    loadComponent: () => import('./pages/match-detail/match-detail').then((m) => m.MatchDetailPage),
+  },
+  {
+    path: 'matches',
+    loadComponent: () => import('./components/match-list/match-list').then((m) => m.MatchList),
+  },
 
   /* Rutas de administración */
   {
     path: 'admin',
-    component: AdminDashboard,
+    loadComponent: () =>
+      import('./components/admin-dashboard/admin-dashboard').then((m) => m.AdminDashboard),
     canActivate: [adminGuard],
   },
   {
@@ -116,8 +141,10 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(
       routes,
+      // El resto de las páginas se descarga en segundo plano después de la primera carga
+      withPreloading(PreloadAllModules),
       withInMemoryScrolling({
-        scrollPositionRestoration: 'enabled', 
+        scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
       }),
     ),

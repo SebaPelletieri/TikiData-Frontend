@@ -191,8 +191,7 @@
   color: var(--text-primary);
   outline: none;
   font-size: 0.85rem;
-  /* Más ancho no entra en la isla (1040px) y tapa el link de Jugadores */
-  width: 220px;
+  width: 290px;
   transition: width 0.2s ease;
 }
 
@@ -1169,14 +1168,6 @@
   border-radius: 12px;
   box-shadow: 0 14px 32px rgba(var(--shadow-rgb), calc(0.7 * var(--shadow-k)));
   z-index: 10001;
-  animation: langMenuIn 0.16s ease-out both;
-}
-
-@keyframes langMenuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 }
 
 .navbar__lang-item {
@@ -1232,65 +1223,5 @@
 
   .navbar__lang-btn {
     padding: 0 7px;
-  }
-}
-
-/* =====================================================================
-   NOTEBOOK Y PANTALLAS MEDIANAS
-   La barra completa no entra: se compacta por tramos para que nada se
-   superponga ni quede fuera de la pantalla.
-   ===================================================================== */
-@media (min-width: 901px) and (max-width: 1700px) {
-  .navbar__menu {
-    gap: 0.25rem;
-  }
-
-  .navbar__utils {
-    gap: 0.75rem;
-  }
-
-  .navbar__search-input {
-    width: clamp(140px, 13vw, 200px);
-  }
-
-  /* Botones de sesión solo con ícono */
-  .navbar__auth-btn {
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border-radius: 50%;
-  }
-
-  .navbar__auth-btn span {
-    display: none;
-  }
-}
-
-@media (min-width: 901px) and (max-width: 1380px) {
-  .navbar {
-    --link-pad-x: 0.4rem;
-  }
-
-  .navbar__link {
-    gap: 6px;
-    font-size: 0.85rem;
-  }
-
-  .navbar__search-input {
-    width: 150px;
-  }
-}
-
-/* Los links quedan solo con ícono (el nombre sigue en el title) */
-@media (min-width: 901px) and (max-width: 1240px) {
-  .navbar__label {
-    display: none;
-  }
-}
-
-@media (min-width: 901px) and (max-width: 1000px) {
-  .navbar__search-input {
-    width: 110px;
   }
 }

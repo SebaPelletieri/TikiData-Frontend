@@ -427,7 +427,7 @@
               </button>
 
               @if (isRoundExpanded(group.roundTitle)) {
-                <div class="round-accordion-body">
+                <div animate.enter="tk-acc-in" animate.leave="tk-acc-out" class="round-accordion-body">
                   <div class="matches-mini-list">
                     @for (match of group.matches; track $index) {
                       <div class="match-mini-row">

@@ -79,7 +79,7 @@
           </button>
 
           @if (isNationalityOpen) {
-            <ul class="dropdown-menu nationality-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu nationality-menu">
               <li class="nationality-search">
                 <input
                   type="text"
@@ -164,7 +164,7 @@
           </button>
 
           @if (isPositionOpen) {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (pos of positions; track pos.value) {
                 <li
                   class="dropdown-item"
@@ -243,7 +243,7 @@
         </button>
 
         @if (isCalendarOpen) {
-          <div class="calendar-popover" (click)="$event.stopPropagation()">
+          <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="calendar-popover" (click)="$event.stopPropagation()">
             <div class="calendar-header">
               <button type="button" class="calendar-nav-btn" (click)="prevMonth()">‹</button>
               <div class="calendar-selects">
@@ -358,7 +358,7 @@
         </button>
 
         @if (isFootOpen) {
-          <ul class="dropdown-menu">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
             @for (foot of preferredFeet; track foot) {
               <li
                 class="dropdown-item"

@@ -70,7 +70,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isCountryOpen) {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (c of countryOptions; track c.value) {
                 <li
                   class="dropdown-item"
@@ -118,7 +118,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isTypeOpen) {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (t of types; track t) {
                 <li class="dropdown-item" (click)="selectType(t)">
                   <span>{{ t }}</span>

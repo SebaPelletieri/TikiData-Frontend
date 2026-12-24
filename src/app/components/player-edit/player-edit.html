@@ -61,7 +61,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isCountryOpen) {
-            <ul class="dropdown-menu nationality-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu nationality-menu">
               <li class="nationality-search">
                 <input
                   type="text"
@@ -117,7 +117,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isPositionOpen) {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (pos of positions; track pos.value) {
                 <li class="dropdown-item" (click)="selectPosition(pos.value)">
                   <span>{{ 'positionName.' + pos.value | transloco }} ({{ 'position.' + pos.value | transloco }})</span>
@@ -160,7 +160,7 @@
         </button>
 
         @if (isCalendarOpen) {
-          <div class="calendar-popover" (click)="$event.stopPropagation()">
+          <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="calendar-popover" (click)="$event.stopPropagation()">
             <div class="calendar-header">
               <button type="button" class="calendar-nav-btn" (click)="prevMonth()">‹</button>
 
@@ -176,7 +176,7 @@
                     <span class="triangle-icon"></span>
                   </button>
                   @if (isMonthDropdownOpen) {
-                    <ul class="dropdown-menu calendar-dropdown-menu">
+                    <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu calendar-dropdown-menu">
                       @for (m of monthsNames; track $index) {
                         <li
                           class="dropdown-item"
@@ -201,7 +201,7 @@
                     <span class="triangle-icon"></span>
                   </button>
                   @if (isYearDropdownOpen) {
-                    <ul class="dropdown-menu calendar-dropdown-menu">
+                    <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu calendar-dropdown-menu">
                       @for (y of yearsList; track y) {
                         <li
                           class="dropdown-item"
@@ -271,7 +271,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isFootOpen) {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (f of footPreferences; track f) {
                 <li class="dropdown-item" (click)="selectFoot(f)">
                   <span>{{ f | tr: 'foot' }}</span>

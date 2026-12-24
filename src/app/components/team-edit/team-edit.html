@@ -73,7 +73,7 @@
             <span class="triangle-icon"></span>
           </button>
           @if (isCountryOpen()) {
-            <ul class="dropdown-menu">
+            <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
               @for (c of countries; track c) {
                 <li
                   class="dropdown-item"
@@ -141,7 +141,7 @@
         </button>
 
         @if (isCalendarOpen) {
-          <div class="calendar-popover" (click)="$event.stopPropagation()">
+          <div animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="calendar-popover" (click)="$event.stopPropagation()">
             <div class="calendar-header">
               <button type="button" class="calendar-nav-btn" (click)="prevMonth($event)">
                 &#8249;
@@ -162,7 +162,7 @@
                     <span class="triangle-icon"></span>
                   </button>
                   @if (isMonthOpen) {
-                    <ul class="dropdown-menu">
+                    <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
                       @for (m of months; track $index) {
                         <li
                           class="dropdown-item"
@@ -190,7 +190,7 @@
                     <span class="triangle-icon"></span>
                   </button>
                   @if (isYearOpen) {
-                    <ul class="dropdown-menu">
+                    <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="dropdown-menu">
                       @for (y of yearsList; track y) {
                         <li
                           class="dropdown-item"
@@ -283,7 +283,7 @@
           />
         </div>
         @if (isStadiumDropdownOpen() && filteredStadiums.length > 0) {
-          <ul class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
+          <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="direct-suggestions-list" (mousedown)="$event.preventDefault()">
             @for (std of filteredStadiums; track std.id) {
               <li class="suggestion-item" (click)="selectStadium(std)">
                 <span>{{ std.name }}</span>

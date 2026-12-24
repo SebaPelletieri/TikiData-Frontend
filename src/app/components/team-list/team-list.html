@@ -19,7 +19,7 @@
       <input
         type="text"
         [ngModel]="searchText()"
-        (ngModelChange)="searchText.set($event)"
+        (ngModelChange)="onSearchChange($event)"
         [placeholder]="'teamList.searchPlaceholder' | transloco"
       />
     </div>
@@ -51,7 +51,7 @@
             </button>
 
             @if (isCountryDropdownOpen) {
-              <ul class="sub-dropdown-menu">
+              <ul animate.enter="tk-pop-in" animate.leave="tk-pop-out" class="sub-dropdown-menu">
                 <div class="sub-dropdown-menu-inner">
                   @for (opt of countries(); track opt.value) {
                     <li
@@ -100,7 +100,7 @@
 
         <!-- Contenido del País -->
         @if (isCountryOpen(group.countryName)) {
-          <div class="country-content">
+          <div animate.enter="tk-acc-in" animate.leave="tk-acc-out" class="country-content">
             @for (league of group.leagues; track league.leagueName) {
               <div class="league-subblock" [class.league-subblock--unassigned]="!league.leagueLogo">
                 <!-- Subdivisión por liga (solo campeonatos de tipo Liga) -->
